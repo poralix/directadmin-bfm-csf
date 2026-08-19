@@ -20,7 +20,7 @@ do_install()
         cp -f "${1}" "${1}.bak";
         chmod 600 "${1}.bak";
     fi;
-    wget --no-check-certificate -q -O "${1}" "${2}";
+    wget -q -O "${1}" "${2}";
     chmod 700 "${1}";
     chown diradmin:diradmin "${1}";
 }
@@ -31,7 +31,7 @@ csf_install()
 
     [ -d "/usr/local/src/csf" ] && rm -rf /usr/local/src/csf;
     cd /usr/local/src;
-    wget --no-check-certificate -q https://download.configserver.com/csf.tgz -O csf.tgz;
+    wget -q https://download.configserver.com/csf.tgz -O csf.tgz;
     tar -xzf csf.tgz;
 
     [ -d "/usr/local/src/csf" ] || die "[ERROR] CSF/LFD failed to unpack! Terminating..." 2;
@@ -53,7 +53,7 @@ csf_install()
     [ -x "${CSF}" ] || die "[ERROR] CSF/LFD failed to install! Terminating..." 2;
 
     echo "[OK] Updating a list of trusted binaries in ${CSF_PIGNORE}";
-    wget --no-check-certificate -q https://raw.githubusercontent.com/poralix/directadmin-bfm-csf/master/csf.pignore.custom -O csf.pignore.custom;
+    wget -q https://raw.githubusercontent.com/poralix/directadmin-bfm-csf/master/csf.pignore.custom -O csf.pignore.custom;
     cat csf.pignore.custom >> "${CSF_PIGNORE}";
     rm -f csf.pignore.custom;
 
